@@ -23,9 +23,9 @@ import (
 func Options() laravel.Options {
 	return laravel.Options{
 		Routes: laravel.Routes{
-			Web:      routes.Web,
-			API:      routes.API,
-			Health:   "/up",
+			Web:    routes.Web,
+			API:    routes.API,
+			Health: "/up",
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
@@ -42,9 +42,9 @@ func Options() laravel.Options {
 		Schema:     schema.Dumps,
 		Seeders:    seeders.All,
 
-		Commands:  commands.All,
-		Schedule:  commands.Schedule,
-		Jobs:      jobs.All,
+		Commands: commands.All,
+		Schedule: commands.Schedule,
+		Jobs:     jobs.All,
 
 		Services: laravel.BuildServices(services.New),
 	}
