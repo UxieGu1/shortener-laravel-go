@@ -13,9 +13,8 @@ import (
 	"go.laravel.com/web"
 )
 
-
 type StoreLink struct {
-	URL	   string     `json:"url"`
+	URL string `json:"url"`
 }
 
 func (f *StoreLink) Rules() validation.Rules {
