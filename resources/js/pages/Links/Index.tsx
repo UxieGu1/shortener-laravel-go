@@ -41,7 +41,7 @@ export default function Index({ links }: Props) {
                         <span className="flex size-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
                             <LinkIcon className="size-5" />
                         </span>
-                        <span className="text-lg font-bold tracking-tight">encurta</span>
+                        <span className="text-3xl font-bold tracking-tight">Shortener</span>
                     </Link>
                     <span className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3.5 py-2 text-xs font-medium text-slate-600 shadow-sm sm:inline-flex dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300">
                         <span className="size-2 rounded-full bg-emerald-500" />
