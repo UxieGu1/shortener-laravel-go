@@ -1,38 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Encurta
 
-## About Laravel
+Aplicação web para encurtar URLs e acompanhar o número de acessos. O projeto foi criado como exercício prático com Laravel for Go e tecnologias modernas de frontend.
 
-Laravel for Go is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## Funcionalidades
 
-- [Simple, fast routing engine](https://laravel.com/go/docs/routing).
-- Expressive [request validation](https://laravel.com/go/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/go/docs/session) and [cache](https://laravel.com/go/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/go/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/go/docs/migrations).
-- [Robust background job processing](https://laravel.com/go/docs/queues).
-- [Concurrent task management](https://laravel.com/go/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/go/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/go/docs/broadcasting).
-- Modern full-stack frontend integration with [Inertia](https://laravel.com/go/docs/inertia).
+- Criação de links curtos a partir de URLs válidas.
+- Redirecionamento para o endereço original.
+- Contagem de acessos por link.
+- Exibição dos links cadastrados e de suas estatísticas.
+- Suporte a links expirados no modelo; a criação e configuração de expiração ainda não estão disponíveis pela interface.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+> **Observação:** o projeto não possui autenticação. Os links cadastrados são exibidos para qualquer pessoa que acesse a aplicação.
 
-## Learning Laravel
+## Tecnologias
 
-Laravel for Go has extensive and thorough [documentation](https://laravel.com/go/docs), making it a breeze to get started with the framework. If you're new to Laravel for Go, start with the [installation guide](https://laravel.com/go/docs/installation).
+- Go 1.27
+- Laravel for Go 0.7
+- SQLite
+- Inertia.js, React e TypeScript
+- Tailwind CSS
 
-## Contributing
+## Requisitos
 
-We welcome bug reports and feature ideas as [issues](https://github.com/laravel/go/issues). This repository doesn't accept pull requests from outside contributors. Instead, once the Laravel team approves an issue, an agent makes the change and opens the pull request. To learn what makes a good issue and what happens after you open one, check out the [contribution guide](CONTRIBUTING.md).
+- Go 1.27 ou superior
+- Node.js 22.18+, 24.11+ ou 26+
+- npm
+- Git
 
-## Code of Conduct
+## Instalação e execução
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Clone o repositório e instale as dependências:
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/UxieGu1/shortener-laravel-go.git
+cd shortener-laravel-go
+cp .env.example .env
+go mod download
+npm install
+```
 
-Please review [our security policy](https://github.com/laravel/go/security/policy) on how to report security vulnerabilities.
+Gere a chave da aplicação, execute as migrações e inicie o ambiente de desenvolvimento:
 
-## License
+```bash
+go run . key:generate
+go run . migrate
+npm run dev
+```
 
-Laravel for Go is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+O comando de desenvolvimento inicia a aplicação Go, o worker da fila e o servidor de frontend. Consulte o terminal para ver os endereços locais disponibilizados.
+
+## Rotas
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| `GET` | `/` | Exibe os links cadastrados |
+| `POST` | `/links` | Cria um link pela interface web |
+| `GET` | `/{code}` | Redireciona para a URL original e registra o acesso |
+| `POST` | `/api/links` | Cria um link pela API |
+| `GET` | `/api/version` | Retorna a versão do Laravel for Go |
+
+Para criar um link pela API, envie a URL em JSON:
+
+```bash
+curl -X POST http://localhost:8000/api/links \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://go.dev"}'
+```
+
+## Testes
+
+Execute os testes do projeto com:
+
+```bash
+go test ./...
+```
+
+## Licença
+
+Este projeto está disponível sob a licença [MIT](LICENSE.md).

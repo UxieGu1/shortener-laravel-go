@@ -11,6 +11,12 @@ import (
 	"app/tests"
 )
 
+func TestHomePageShowsLinks(t *testing.T) {
+	client := tests.New(t)
+
+	client.Get("/").AssertInertia("Links/Index")
+}
+
 func TestStoreLinkCreatesLink(t *testing.T) {
 	client := tests.New(t)
 
